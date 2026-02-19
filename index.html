@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I’m Really Sorry 🥺💗</title>
+
+<style>
+body {
+  margin: 0;
+  background: #ffffff;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Floating Hearts */
+.heart {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #FFC0CB;
+  transform: rotate(45deg);
+  opacity: 0.4;
+  animation: float 12s linear infinite;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #FFB6C1;
+  border-radius: 50%;
+}
+
+.heart::before { top: -9px; left: 0; }
+.heart::after { left: -9px; top: 0; }
+
+@keyframes float {
+  0% { transform: translateY(100vh) rotate(45deg); opacity: 0; }
+  50% { opacity: 0.5; }
+  100% { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+}
+
+/* Card */
+.card {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(255, 182, 193, 0.3);
+  text-align: center;
+  max-width: 420px;
+  z-index: 2;
+  position: relative;
+  animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  color: #FF69B4;
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+}
+
+p {
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+button {
+  padding: 10px 18px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+#forgiveBtn {
+  background: #FFB6C1;
+}
+
+#forgiveBtn:hover {
+  background: #FF69B4;
+  color: white;
+}
+
+#madBtn {
+  background: #eee;
+  position: relative;
+}
+
+/* Popup */
+.popup {
+  position: fixed;
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  text-align: center;
+  max-width: 300px;
+  display: none;
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>I’m Really Sorry 🥺💗</h1>
+  <p>
+    I'm sorry my baby… truly, deeply sorry.  
+    I know sometimes I fight over small small things,  
+    but it's only because I care too much.  
+    I promise I will not fight over silly things again.  
+    I just need you to talk to me nicely… softly… like you always do.  
+    You mean more to me than words can explain. 💕  
+    Please forgive me?
+  </p>
+
+  <div class="buttons">
+    <button id="forgiveBtn">I Forgive You 💖</button>
+    <button id="madBtn">Still Mad 😤</button>
+  </div>
+</div>
+
+<div class="popup" id="popup">
+  <h2 style="color:#FF69B4;">Yayyyy 💕</h2>
+  <p>
+    I promise to make it up to you with extra hugs and kisses 💋  
+    Unlimited love, cuddles, and no more silly fights 🥺💗
+  </p>
+</div>
+
+<script>
+// Floating hearts generator
+for (let i = 0; i < 18; i++) {
+  let heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (8 + Math.random() * 6) + "s";
+  document.body.appendChild(heart);
+}
+
+// Playful moving button
+const madBtn = document.getElementById("madBtn");
+
+madBtn.addEventListener("mouseover", () => {
+  madBtn.style.position = "absolute";
+  madBtn.style.left = Math.random() * 80 + "vw";
+  madBtn.style.top = Math.random() * 80 + "vh";
+  madBtn.style.transform = "scale(0.8)";
+});
+
+// Forgive button popup
+document.getElementById("forgiveBtn").addEventListener("click", () => {
+  document.getElementById("popup").style.display = "block";
+});
+</script>
+
+</body>
+</html>
+
